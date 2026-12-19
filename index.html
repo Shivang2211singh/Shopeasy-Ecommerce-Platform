@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy — Everyday Essentials, Effortlessly Yours</title>
+  <meta name="description" content="ShopEasy is your modern destination for curated electronics, apparel, home living, accessories, and daily wellness essentials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        Free express shipping on orders over <strong id="announcement-threshold">₹2,499</strong>
+        <span class="sep">·</span>
+        Use code <button type="button" class="promo-pill" data-copy-code="EASY10" title="Click to copy promo code">EASY10</button> for 10% off
+      </p>
+      <div class="announcement-actions">
+        <button type="button" class="currency-toggle" id="currency-toggle" aria-label="Switch currency">
+          <span id="currency-label">₹ INR</span>
+        </button>
+        <span class="sep hide-sm">·</span>
+        <button type="button" class="link-btn hide-sm" id="open-track-order-top">Track Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#top" class="brand" aria-label="ShopEasy Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#0E6251"/>
+            <path d="M10 13.5V11a6 6 0 1 1 12 0v2.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8.5 13.5h15l-1.2 10.2a2.2 2.2 0 0 1-2.2 1.9H11.9a2.2 2.2 0 0 1-2.2-1.9L8.5 13.5Z" fill="#FFFFFF" fill-opacity="0.95"/>
+            <path d="M13.2 19.2l2 2 3.8-4.2" stroke="#0E6251" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Shop<span>Easy</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#catalog" data-nav-filter="all">Shop All</a>
+        <a href="#catalog" data-nav-filter="new">New Arrivals</a>
+        <a href="#deals">Deals</a>
+        <a href="#categories">Categories</a>
+        <a href="#why-us">About</a>
+      </nav>
+
+      <!-- Live Search -->
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" placeholder="Search headphones, lamps, mugs..." autocomplete="off" aria-label="Search products" />
+        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="admin-pill-btn" id="admin-dashboard-btn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="hide-sm">Admin</span>
+        </button>
+
+        <button type="button" class="account-pill-btn" id="auth-btn" aria-label="Sign in or manage account" title="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="account-label hide-sm" id="auth-btn-label">Sign In</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="open-wishlist-btn" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge" id="wishlist-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-trigger-label hide-sm">Bag</span>
+          <span class="badge badge-cart" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobile-nav-backdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-name">Shop<span>Easy</span></span>
+      <button type="button" class="icon-btn" id="close-mobile-nav" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-search-slot" id="mobile-search-slot">
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="mobile-search-input" placeholder="Search products..." autocomplete="off" aria-label="Search products on mobile" />
+      </div>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#catalog" data-nav-filter="all">Shop All</a>
+      <a href="#catalog" data-nav-filter="new">New Arrivals</a>
+      <a href="#deals">Flash Deals</a>
+      <a href="#categories">Categories</a>
+      <a href="#why-us">Why ShopEasy</a>
+      <button type="button" id="mobile-open-auth">Sign In</button>
+      <button type="button" id="mobile-open-admin" hidden>Admin Dashboard</button>
+      <button type="button" id="mobile-open-orders">Track Order &amp; History</button>
+      <button type="button" id="mobile-open-wishlist">Saved Wishlist</button>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Winter Collection 2026</span>
+          <h1>Everyday essentials,<br /><em>effortlessly yours.</em></h1>
+          <p class="hero-lead">
+            Thoughtfully crafted tech, timeless apparel, and calm home objects — selected for quality, priced honestly, and delivered straight to your door.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary btn-lg">Shop Collection</a>
+            <a href="#deals" class="btn btn-ghost btn-lg">Explore Deals</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Fast Free Delivery</span>
+            </div>
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>30-Day Easy Returns</span>
+            </div>
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>2-Year Warranty</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img src="assets/hero.jpg" alt="Curated ShopEasy everyday essentials on a warm sunlit travertine table" loading="eager" />
+            <div class="hero-floating-card">
+              <div class="floating-card-meta">
+                <span class="floating-tag">Trending</span>
+                <span class="floating-rating">★ 4.9</span>
+              </div>
+              <p class="floating-title">Aether ANC Headphones</p>
+              <div class="floating-bottom">
+                <strong id="hero-featured-price">₹12,999</strong>
+                <button type="button" class="btn btn-sm btn-primary" data-quick-view="p1">View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Strip -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Browse</span>
+            <h2>Shop by category</h2>
+          </div>
+          <a href="#catalog" class="text-link" data-nav-filter="all">View all products →</a>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <!-- Flash Deals Section -->
+    <section class="deals-section" id="deals">
+      <div class="container">
+        <div class="deals-banner">
+          <div class="deals-copy">
+            <span class="deal-kicker">Limited-Time Drops</span>
+            <h2>Weekend Flash Deals</h2>
+            <p>Up to <strong>25% off</strong> our most-loved everyday upgrades. No code needed — discounts apply automatically in your bag.</p>
+            <div class="countdown" aria-label="Deal countdown timer">
+              <div class="time-box"><span id="cd-hours">08</span><small>Hrs</small></div>
+              <span class="time-colon">:</span>
+              <div class="time-box"><span id="cd-mins">42</span><small>Min</small></div>
+              <span class="time-colon">:</span>
+              <div class="time-box"><span id="cd-secs">19</span><small>Sec</small></div>
+            </div>
+            <button type="button" class="btn btn-light btn-lg" id="shop-deals-btn">Shop All Deals</button>
+          </div>
+          <div class="deals-cards" id="deals-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <span class="section-kicker">Curated Catalog</span>
+            <h2 id="catalog-heading">All Essentials</h2>
+          </div>
+          <div class="catalog-controls-top">
+            <span class="result-count" id="result-count">8 products</span>
+            <label class="sort-wrap">
+              <span class="sr-only">Sort products</span>
+              <select id="sort-select" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="filter-bar">
+          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter by category"></div>
+          <div class="filter-extra">
+            <label class="price-filter">
+              <span>Max: <strong id="price-filter-label">₹18,000</strong></span>
+              <input type="range" id="price-range" min="1000" max="20000" step="500" value="20000" aria-label="Maximum price filter" />
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-sale" />
+              <span>On Sale</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-top-rated" />
+              <span>4.7★ &amp; up</span>
+            </label>
+            <button type="button" class="link-btn reset-filters-btn" id="reset-filters-btn" hidden>Reset</button>
+          </div>
+        </div>
+
+        <!-- Active Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+
+        <!-- Empty Search/Filter State -->
+        <div class="empty-state" id="catalog-empty" hidden>
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>No matching items found</h3>
+          <p>Try widening your price range, switching categories, or clearing your search.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why ShopEasy -->
+    <section class="why-section" id="why-us">
+      <div class="container">
+        <div class="section-head center-head">
+          <span class="section-kicker">The ShopEasy Promise</span>
+          <h2>Designed to make shopping effortless</h2>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+            <h3>Same-Day Dispatch</h3>
+            <p>Orders placed before 4 PM leave our fulfillment hubs the very same day with live tracking.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Curated Quality</h3>
+            <p>Every product is independently durability-tested and backed by our hassle-free 2-year warranty.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
+            <h3>30-Day Free Returns</h3>
+            <p>Changed your mind? Schedule a doorstep pickup in seconds for an instant exchange or refund.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Human Support 24/7</h3>
+            <p>Real product specialists ready to help with sizing, compatibility, or order updates anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-copy">
+            <span class="eyebrow">Join 85,000+ shoppers</span>
+            <h2>Get 20% off your first order</h2>
+            <p>Early access to new drops, restock alerts, and subscriber-only deals. Zero spam.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input type="email" id="newsletter-email" placeholder="you@example.com" aria-label="Email address" required />
+            <button type="submit" class="btn btn-primary btn-lg">Claim 20% Off</button>
+          </form>
+          <p class="newsletter-feedback" id="newsletter-feedback" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="9" fill="#0E6251"/>
+              <path d="M10 13.5V11a6 6 0 1 1 12 0v2.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M8.5 13.5h15l-1.2 10.2a2.2 2.2 0 0 1-2.2 1.9H11.9a2.2 2.2 0 0 1-2.2-1.9L8.5 13.5Z" fill="#FFFFFF" fill-opacity="0.95"/>
+              <path d="M13.2 19.2l2 2 3.8-4.2" stroke="#0E6251" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Shop<span>Easy</span></span>
+        </a>
+        <p>Curated everyday essentials built to last. Thoughtfully designed shopping from discovery to doorstep.</p>
+        <div class="promo-codes-hint">
+          Demo promo codes: <code>EASY10</code> · <code>WELCOME20</code> · <code>FREESHIP</code>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalog" data-nav-filter="electronics">Electronics</a></li>
+          <li><a href="#catalog" data-nav-filter="home">Home &amp; Living</a></li>
+          <li><a href="#catalog" data-nav-filter="accessories">Carry &amp; Travel</a></li>
+          <li><a href="#catalog" data-nav-filter="wellness">Wellness</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footer-track-order">Track Your Order</button></li>
+          <li><a href="#why-us">Shipping &amp; Delivery</a></li>
+          <li><a href="#why-us">Returns &amp; Exchanges</a></li>
+          <li><a href="#why-us">2-Year Warranty</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-open-wishlist">Saved Wishlist</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why-us">Our Story</a></li>
+          <li><a href="#deals">Flash Drops</a></li>
+          <li><a href="#catalog">Gift Ideas</a></li>
+          <li><a href="#why-us">Sustainability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ShopEasy Retail. Built as a frontend e-commerce storefront demo.</p>
+      <div class="payment-pills" aria-label="Supported demo payment methods">
+        <span>UPI</span>
+        <span>Visa</span>
+        <span>Mastercard</span>
+        <span>COD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="side-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Bag <span class="drawer-count" id="cart-drawer-count">(0)</span></h3>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="shipping-progress" id="shipping-progress">
+      <p id="shipping-progress-text">Add more for <strong>FREE shipping</strong></p>
+      <div class="progress-track"><div class="progress-fill" id="shipping-progress-fill"></div></div>
+    </div>
+
+    <div class="drawer-body" id="cart-items-list"></div>
+
+    <div class="drawer-footer" id="cart-footer">
+      <form class="promo-form" id="promo-form">
+        <input type="text" id="promo-input" placeholder="Promo code (e.g. EASY10)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+      </form>
+      <div class="applied-promo" id="applied-promo" hidden>
+        <span id="applied-promo-text"></span>
+        <button type="button" id="remove-promo-btn" aria-label="Remove promo code">&times;</button>
+      </div>
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <div class="summary-row discount-row" id="cart-discount-row" hidden><span>Discount</span><span id="cart-discount">-₹0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="cart-shipping">Free</span></div>
+        <div class="summary-row total-row"><span>Estimated Total</span><strong id="cart-total">₹0</strong></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="checkout-btn">Proceed to Checkout</button>
+      <p class="drawer-note">Secure demo checkout · No real payment is charged</p>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlist-backdrop" hidden></div>
+  <aside class="side-drawer" id="wishlist-drawer" aria-label="Saved wishlist" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Saved Items <span class="drawer-count" id="wishlist-drawer-count">(0)</span></h3>
+      <button type="button" class="icon-btn" id="close-wishlist-btn" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-list"></div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="product-modal-backdrop" hidden>
+    <div class="modal modal-lg" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <button type="button" class="modal-close" id="close-product-modal" aria-label="Close product details">&times;</button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal-backdrop" hidden>
+    <div class="modal modal-lg" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button type="button" class="modal-close" id="close-checkout-modal" aria-label="Close checkout">&times;</button>
+      <div class="checkout-shell">
+        <div class="checkout-head">
+          <h2 id="checkout-title">Checkout</h2>
+          <div class="checkout-steps" id="checkout-steps">
+            <span class="step active" data-step="1">1. Shipping</span>
+            <span class="step" data-step="2">2. Payment</span>
+            <span class="step" data-step="3">3. Confirmed</span>
+          </div>
+        </div>
+        <div id="checkout-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders / Customer Account Modal -->
+  <div class="modal-backdrop" id="orders-modal-backdrop" hidden>
+    <div class="modal modal-md" id="orders-modal" role="dialog" aria-modal="true" aria-labelledby="orders-title">
+      <button type="button" class="modal-close" id="close-orders-modal" aria-label="Close orders">&times;</button>
+      <div class="orders-shell">
+        <div class="account-banner" id="account-banner" hidden></div>
+        <h2 id="orders-title">Orders &amp; Tracking</h2>
+        <form class="track-form" id="track-order-form">
+          <input type="text" id="track-order-input" placeholder="Enter Order ID (e.g. SE-2026-4812)" aria-label="Order ID" />
+          <button type="submit" class="btn btn-primary btn-sm">Track</button>
+        </form>
+        <div id="track-order-result"></div>
+        <div class="orders-history-wrap">
+          <h3 id="orders-history-heading">Recent Orders</h3>
+          <div id="orders-history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Unified ID Login — no Admin button) -->
+  <div class="modal-backdrop" id="auth-modal-backdrop" hidden>
+    <div class="modal modal-sm" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button type="button" class="modal-close" id="close-auth-modal" aria-label="Close sign in">&times;</button>
+      <div class="auth-shell">
+        <div class="auth-head">
+          <h2 id="auth-modal-title">Sign In</h2>
+          <p>Enter your User ID or email to continue.</p>
+        </div>
+
+        <div class="auth-tabs auth-tabs-2" role="tablist" aria-label="Account mode">
+          <button type="button" class="auth-tab active" data-auth-tab="signin">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+        </div>
+
+        <div id="auth-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="admin-modal-backdrop" hidden>
+    <div class="modal modal-xl" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <button type="button" class="modal-close" id="close-admin-modal" aria-label="Close admin dashboard">&times;</button>
+      <div class="admin-shell">
+        <div class="admin-head">
+          <div>
+            <span class="section-kicker">Admin Console</span>
+            <h2 id="admin-modal-title">ShopEasy Control Panel</h2>
+          </div>
+          <div class="admin-head-actions">
+            <span class="admin-id-chip" id="admin-id-chip">ADMIN-001</span>
+            <a href="admin.html" class="btn btn-primary btn-sm">Full Page ↗</a>
+            <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn">Sign Out</button>
+          </div>
+        </div>
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab active" data-admin-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-admin-tab="products">Products</button>
+          <button type="button" class="admin-tab" data-admin-tab="orders">Orders</button>
+          <button type="button" class="admin-tab" data-admin-tab="customers">Customers</button>
+        </div>
+        <div id="admin-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js?v=4"></script>
+  <script src="js/store.js?v=4"></script>
+  <script src="js/ui.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
